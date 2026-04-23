@@ -1,0 +1,44 @@
+experiment:
+  seed: 42
+  sample_size: 50
+
+paths:
+  data_root: data/evalcrafter_50
+  manifest_jsonl: data/evalcrafter_50/manifest.jsonl
+  videos_dir: data/evalcrafter_50/videos
+  results_dir: results
+  inverted_prompts_jsonl: results/inverted_prompts.jsonl
+  prompt_metrics_csv: results/prompt_metrics.csv
+  summary_csv: results/summary.csv
+
+models:
+  extractor_model_id: Qwen/Qwen2-VL-7B-Instruct
+  sbert_model_id: sentence-transformers/all-MiniLM-L6-v2
+  clip_model_id: openai/clip-vit-large-patch14
+  t2v_model_id_cogvideox: THUDM/CogVideoX-5b
+  t2v_model_id_wan: Wan-AI/Wan2.1-T2V-1.3B
+
+extract:
+  frames_per_video: 8
+  max_new_tokens: 128
+  temperature: 0.2
+  top_p: 0.9
+  system_prompt: |
+    You are an expert at reverse-engineering AI video generation prompts.
+    Given frames from an AI-generated video, reconstruct the most likely text prompt
+    that was used to generate it. Be specific about visual style, subjects, actions,
+    camera movement, lighting, and mood. Output only the prompt, no explanation.
+
+semantic_eval:
+  clipscore_frames: 8
+
+regen:
+  backend: cogvideox
+  num_inference_steps: 50
+  num_frames: 49
+  fps: 8
+  guidance_scale: 6.0
+  max_videos: 50
+
+video_eval:
+  eval_frames: 16
